@@ -1,0 +1,12 @@
+# Empêcher l'accès aux répertoires
+Options -Indexes
+
+# Protéger les fichiers sensibles
+<FilesMatch "\.(env|log|sql)$">
+    Require all denied
+</FilesMatch>
+
+# Redirection HTTPS (en production)
+RewriteEngine On
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [L,R=301]
